@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эрч Хүчний Тарни ✨</title>
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-family: 'Times New Roman', serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Тарнийн шидэт тойрог */
+        .mandala-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .mandala {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid #00f2ff;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: rotate 10s linear infinite;
+            box-shadow: 0 0 20px #00f2ff, inset 0 0 20px #00f2ff;
+        }
+
+        .mandala-inner {
+            width: 70%;
+            height: 70%;
+            border: 1px dashed #ff00de;
+            animation: rotate-reverse 7s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes rotate-reverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        /* Тарнийн үгс */
+        #mantra-text {
+            margin-top: 50px;
+            font-size: 1.5rem;
+            min-height: 60px;
+            color: #00f2ff;
+            text-shadow: 0 0 10px #00f2ff, 0 0 20px #00f2ff;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: 0.5s;
+        }
+
+        .energy-pulse {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 242, 255, 0.2);
+            animation: pulse-out 1s ease-out forwards;
+        }
+
+        @keyframes pulse-out {
+            0% { width: 0; height: 0; opacity: 1; }
+            100% { width: 1000px; height: 1000px; opacity: 0; }
+        }
+
+        .instruction {
+            position: fixed;
+            bottom: 30px;
+            color: #444;
+            letter-spacing: 5px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mandala-container" onclick="castMantra()">
+        <div class="mandala"></div>
+        <div class="mandala mandala-inner"></div>
+        <div style="font-size: 40px; z-index: 10; filter: drop-shadow(0 0 10px #00f2ff);">⚡</div>
+    </div>
+
+    <div id="mantra-text">ТОЙРОГ ДЭЭР ДАРЖ ТАРНИЙГ ЭХЛҮҮЛ</div>
+
+    <div class="instruction">ЭРЧ ХҮЧ ЦЭНЭГЛЭЖ БАЙНА...</div>
+
+    <script>
+        const mantras = [
+            "Азгүй бүхэн арилтугай...",
+            "Айдас бүхэн зайлтугай...",
+            "Эрч хүч наашилтугай...",
+            "Гэрэл гэгээ түгтүгэй...",
+            "Чи бол хүчирхэг...",
+            "Чи бол үзэсгэлэнтэй...",
+            "АЗ ЧАМД ИРЖ БАЙНА!",
+            "ОДОО ЧИ ХАМГИЙН АЗТАЙ НЬ! ✨"
+        ];
+
+        let index = 0;
+
+        function castMantra() {
+            const textElement = document.getElementById('mantra-text');
+            const container = document.querySelector('.mandala-container');
+
+            // 1. Текст солих
+            textElement.style.opacity = 0;
+            setTimeout(() => {
+                textElement.innerText = mantras[index];
+                textElement.style.opacity = 1;
+                index = (index + 1) % mantras.length;
+            }, 200);
+
+            // 2. Доригилт ба Пулс эффект
+            container.style.transform = "scale(1.2)";
+            setTimeout(() => container.style.transform = "scale(1)", 100);
+
+            const pulse = document.createElement('div');
+            pulse.className = 'energy-pulse';
+            document.body.appendChild(pulse);
+            setTimeout(() => pulse.remove(), 1000);
+
+            // 3. Өнгө солигдох эффект
+            if (index === mantras.length - 1) {
+                textElement.style.color = "#ffda79";
+                textElement.style.textShadow = "0 0 20px #ffda79";
+                document.body.style.boxShadow = "inset 0 0 100px #ffda79";
+                setTimeout(() => document.body.style.boxShadow = "none", 500);
+            } else {
+                textElement.style.color = "#00f2ff";
+            }
+        }
+    </script>
+</body>
+</html>
